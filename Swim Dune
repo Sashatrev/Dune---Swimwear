@@ -1,0 +1,99 @@
+import { Instagram } from "lucide-react";
+
+export default function DuneSwimwear() {
+  return (
+    <main className="bg-white text-neutral-900">
+      {/* Navigation */}
+      <nav className="flex justify-between items-center px-6 py-4 border-b shadow-sm">
+        <h1 className="text-2xl font-bold">DUNE</h1>
+        <ul className="flex gap-6 text-sm font-medium">
+          <li><a href="#about" className="hover:underline">About</a></li>
+          <li><a href="#collection" className="hover:underline">Collection</a></li>
+          <li><a href="#lookbook" className="hover:underline">Lookbook</a></li>
+          <li><a href="#signup" className="hover:underline">Join</a></li>
+        </ul>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="h-screen bg-[url('/dune-hero.jpg')] bg-cover bg-center flex items-center justify-center">
+        <div className="text-center text-white bg-black/40 p-6 rounded-xl">
+          <h1 className="text-4xl md:text-6xl font-semibold mb-4">DUNE</h1>
+          <p className="text-lg md:text-2xl">Swimwear for the sun-drenched minimalist</p>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="px-6 py-16 max-w-4xl mx-auto text-center">
+        <h2 className="text-3xl font-semibold mb-4">Made for Slow Days & Salt Skin</h2>
+        <p className="text-lg text-neutral-700">
+          Inspired by the Cronulla coastline, Dune is a swimwear label built on clean silhouettes, soft textures, and sun-warmed simplicity. Designed in Australia for those who move between ocean swims and long lunches without missing a beat.
+        </p>
+      </section>
+
+      {/* Collection Preview */}
+      <section id="collection" className="px-6 py-12 max-w-6xl mx-auto">
+        <h3 className="text-2xl font-semibold mb-6 text-center">The Capsule Collection</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((item) => (
+            <div key={item} className="border rounded-2xl overflow-hidden shadow-md">
+              <img src={`/product${item}.jpg`} alt={`Dune Piece ${item}`} className="w-full h-64 object-cover" />
+              <div className="p-4">
+                <h4 className="text-lg font-medium">Dune One-Piece</h4>
+                <p className="text-neutral-600">$180.00</p>
+                <a href="/shop" className="text-sm text-blue-600 hover:underline">Shop now</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Lookbook / Brand Film */}
+      <section id="lookbook" className="bg-neutral-100 px-6 py-16 text-center">
+        <h3 className="text-2xl font-semibold mb-4">The Lookbook</h3>
+        <p className="text-neutral-700 mb-6">A visual story of salt, sun, and soft silhouettes.</p>
+        <div className="aspect-video w-full max-w-4xl mx-auto rounded-xl overflow-hidden">
+          <iframe
+            className="w-full h-full"
+            src="https://www.youtube.com/embed/sample-video" 
+            title="Dune Swimwear Lookbook"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </section>
+
+      {/* Instagram Feed */}
+      <section className="px-6 py-16 max-w-6xl mx-auto text-center">
+        <h3 className="text-2xl font-semibold mb-6">Follow @dune.swim</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <img key={i} src={`/insta${i}.jpg`} alt={`Instagram post ${i}`} className="w-full aspect-square object-cover rounded-lg" />
+          ))}
+        </div>
+      </section>
+
+      {/* Email Signup */}
+      <section id="signup" className="bg-neutral-100 px-6 py-16 text-center">
+        <h3 className="text-2xl font-semibold mb-4">Join the Dune List</h3>
+        <p className="text-neutral-700 mb-6">Get early access to drops, exclusive invites, and summer stories.</p>
+        <form className="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+          <input
+            type="email"
+            placeholder="Your email"
+            className="px-4 py-2 rounded-full border w-full"
+          />
+          <button className="bg-black text-white px-6 py-2 rounded-full hover:bg-neutral-800">Sign Up</button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-6 py-8 text-sm text-center text-neutral-500 flex flex-col gap-4 items-center">
+        <p>&copy; {new Date().getFullYear()} Dune Swimwear. Designed in Australia.</p>
+        <a href="https://instagram.com/dune.swim" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:underline">
+          <Instagram className="w-4 h-4" /> @dune.swim
+        </a>
+      </footer>
+    </main>
+  );
+}
