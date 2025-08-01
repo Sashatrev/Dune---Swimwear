@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "initial commit for Dune"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/dune-swimwear.git
+git push -u origin main
